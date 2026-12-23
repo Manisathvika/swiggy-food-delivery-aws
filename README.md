@@ -1,126 +1,126 @@
-\# Swiggy-Like Food Delivery Application on AWS
+ Swiggy-Like Food Delivery Application on AWS
 
 
 
-\## Project Overview
+ Project Overview
 
 A three-tier food delivery web application deployed on AWS, demonstrating cloud infrastructure, application deployment, scalability, networking, security, and monitoring.
 
 
 
-\## Architecture
+ Architecture
 
-\- Amazon Route 53 for DNS.
+ Amazon Route 53 for DNS.
 
-\- AWS Certificate Manager for HTTPS.
+ AWS Certificate Manager for HTTPS.
 
-\- Application Load Balancer for traffic distribution.
+ Application Load Balancer for traffic distribution.
 
-\- EC2 Auto Scaling Group across two Availability Zones.
+ EC2 Auto Scaling Group across two Availability Zones.
 
-\- Private application subnets.
+ Private application subnets.
 
-\- Amazon RDS MySQL in private database subnets.
-
-
-
-\## AWS Services
-
-\- Amazon VPC
-
-\- Public and private subnets
-
-\- Internet Gateway
-
-\- NAT Gateways
-
-\- Application Load Balancer
-
-\- Amazon EC2
-
-\- EC2 Auto Scaling
-
-\- Amazon RDS MySQL
-
-\- AWS Systems Manager Parameter Store
-
-\- AWS IAM
-
-\- Amazon CloudWatch
-
-\- Amazon Route 53
-
-\- AWS Certificate Manager
+ Amazon RDS MySQL in private database subnets.
 
 
 
-\## Application Features
+ AWS Services
 
-\- User registration and login
+ Amazon VPC
 
-\- Restaurant listing
+ Public and private subnets
 
-\- Food menu browsing
+ Internet Gateway
 
-\- Shopping cart
+ NAT Gateways
 
-\- Order placement
+ Application Load Balancer
 
-\- Order history
+ Amazon EC2
 
+ EC2 Auto Scaling
 
+ Amazon RDS MySQL
 
-\## Security
+ AWS Systems Manager Parameter Store
 
-\- Application servers deployed in private subnets.
+ AWS IAM
 
-\- Database deployed in private subnets.
+ Amazon CloudWatch
 
-\- Security groups restrict communication between tiers.
+ Amazon Route 53
 
-\- Database credentials stored in Systems Manager Parameter Store as SecureString.
-
-\- EC2 instances use an IAM role.
-
-
-
-\## Monitoring
-
-\- CloudWatch collection of Apache access and error logs.
-
-\- EC2 CPU utilization alarm.
-
-\- RDS CPU utilization alarm.
+ AWS Certificate Manager
 
 
 
-\## Deployment
+ Application Features
+
+ User registration and login
+
+ Restaurant listing
+
+ Food menu browsing
+
+ Shopping cart
+
+ Order placement
+
+ Order history
+
+
+
+ Security
+
+ Application servers deployed in private subnets.
+
+ Database deployed in private subnets.
+
+ Security groups restrict communication between tiers.
+
+ Database credentials stored in Systems Manager Parameter Store as SecureString.
+
+ EC2 instances use an IAM role.
+
+
+
+ Monitoring
+
+ CloudWatch collection of Apache access and error logs.
+
+ EC2 CPU utilization alarm.
+
+ RDS CPU utilization alarm.
+
+
+
+ Deployment
 
 Application deployment is automated using an EC2 Launch Template User Data script.
 
 
 
-\## Repository Structure
+ Repository Structure
 
-\- `application/` - PHP application
+ `application/` - PHP application
+ `database/` - Database schema and sample data
 
-\- `database/` - Database schema and sample data
+ `deployment/` - EC2 deployment script
 
-\- `deployment/` - EC2 deployment script
+ `architecture/` - Architecture documentation
 
-\- `architecture/` - Architecture documentation
-
-\- `screenshots/` - Project evidence
-
+ `screenshots/` - Project evidence
 
 
-\## Availability Note
+
+ Availability Note
 
 The application tier runs across two Availability Zones using an Application Load Balancer and Auto Scaling. The RDS database currently uses Single-AZ deployment.
 
 
 
-\## Author
+ Author
 
-Cloud Engineering Project
+ Manisathvika
+
 
