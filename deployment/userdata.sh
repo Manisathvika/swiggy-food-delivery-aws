@@ -1,22 +1,39 @@
 #!/bin/bash
+set -e
 
-# Update system packages
 dnf update -y
+dnf install -y httpd php php-mysqlnd php-fpm git awscli-2
 
-# Install Apache, PHP and required extensions
-dnf install -y httpd php php-mysqlnd php-mbstring php-json php-cli
-
-# Start Apache
 systemctl enable httpd
-systemctl start httpd
+systemctl enable php-fpm
 
-# Create application directory
-mkdir -p /var/www/html
+cd /opt
+git clone --depth 1 https://github.com/Manisathvika/swiggy-food-delivery-aws.git
 
-# Set permissions
+cp -a /opt/swiggy-food-delivery-aws/application/. /var/www/html/
+
+DB_PASSWORD=$(aws ssm get-parameter \
+    --name "/swiggy/db/password" \
+    --with-decryption \
+    --query "Parameter.Value" \
+    --output text \
+    --region ap-southeast-1)
+
+cat >> /etc/php-fpm.d/www.conf <<'EOF'
+
+; Swiggy database configuration
+env[DB_HOST] = swiggy-db.criucs8uy0qz.ap-southeast-1.rds.amazonaws.com
+env[DB_NAME] = swiggy
+env[DB_USER] = admin
+EOF
+
+printf 'env[DB_PASS] = %s\n' "$DB_PASSWORD" >> /etc/php-fpm.d/www.conf
+
+unset DB_PASSWORD
+
 chown -R apache:apache /var/www/html
 
-# Restart Apache
+systemctl start php-fpm
 systemctl restart httpd
 
-echo "Swiggy application server setup completed"
+echo "Swiggy deployment completed"
